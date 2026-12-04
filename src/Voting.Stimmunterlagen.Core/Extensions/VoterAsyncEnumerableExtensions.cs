@@ -104,21 +104,27 @@ public static partial class VoterAsyncEnumerableExtensions
 
     internal static class DenominationHelper
     {
-        public static int GetDenominationSortValue(string? religion) =>
-            religion == "111" ? 0 :
-            religion == "121" ? 1 :
-            religion == "122" ? 2 :
-            religion == "211" ? 3 :
-            religion == "211201" ? 4 :
-            religion == "211301" ? 5 : 6;
+        public static int GetDenominationSortValue(string? religion) => religion switch
+        {
+            "111" => 0,
+            "121" => 1,
+            "122" => 2,
+            "211" => 3,
+            "211201" => 4,
+            "211301" => 5,
+            _ => 6,
+        };
     }
 
     internal static class VoterTypeHelper
     {
-        public static int GetVoterTypeSortValue(VoterType voterType) =>
-            voterType == VoterType.Swiss ? 0 :
-            voterType == VoterType.SwissAbroad ? 1 :
-            voterType == VoterType.Unspecified ? 2 :
-            voterType == VoterType.Foreigner ? 3 : 4;
+        public static int GetVoterTypeSortValue(VoterType voterType) => voterType switch
+        {
+            VoterType.Swiss => 0,
+            VoterType.SwissAbroad => 1,
+            VoterType.Unspecified => 2,
+            VoterType.Foreigner => 3,
+            _ => 4,
+        };
     }
 }

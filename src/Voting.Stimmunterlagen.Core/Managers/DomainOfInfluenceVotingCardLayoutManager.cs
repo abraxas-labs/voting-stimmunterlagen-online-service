@@ -122,13 +122,13 @@ public class DomainOfInfluenceVotingCardLayoutManager
             .WhereContestPrintingCenterSignUpDeadlineNotSetOrNotPast(_clock)
             .FirstOrDefaultAsync()
             ?? throw new EntityNotFoundException(nameof(DomainOfInfluenceVotingCardLayout), new { vcType, doiId });
-
+        var templateHasChanged = templateId != existingLayout.OverriddenTemplateId || color != (existingLayout.OverriddenVotingCardColor ?? VotingCardColor.Unspecified);
         if (!existingLayout.DomainOfInfluence!.Contest!.IsPoliticalAssembly)
         {
             await EnsurePoliticalBusinessesStepIsApproved(doiId);
         }
 
-        if (!existingLayout.AllowCustom)
+        if (!existingLayout.AllowCustom && templateHasChanged)
         {
             throw new ValidationException("custom layout is not allowed");
         }
@@ -142,17 +142,24 @@ public class DomainOfInfluenceVotingCardLayoutManager
         existingLayout.DataConfiguration = dataConfiguration;
 
         Template? template = null;
-        if (templateId == null)
+        if (templateHasChanged)
         {
-            existingLayout.OverriddenTemplateId = null;
+            if (templateId == null)
+            {
+                existingLayout.OverriddenTemplateId = null;
+            }
+            else
+            {
+                template = await _templateManager.GetOrCreateTemplate(templateId.Value);
+                existingLayout.OverriddenTemplateId = templateId.Value;
+            }
+
+            existingLayout.OverriddenVotingCardColor = color;
         }
         else
         {
-            template = await _templateManager.GetOrCreateTemplate(templateId.Value);
-            existingLayout.OverriddenTemplateId = templateId.Value;
+            template = existingLayout.OverriddenTemplate;
         }
-
-        existingLayout.OverriddenVotingCardColor = color;
 
         SyncTemplateFields(existingLayout, template, true);
         await _doiLayoutRepo.SaveChanges();
@@ -186,6 +193,7 @@ public class DomainOfInfluenceVotingCardLayoutManager
             .Include(x => x.Template)
             .Include(x => x.DomainOfInfluenceTemplate)
             .Include(x => x.OverriddenTemplate)
+            .Include(x => x.PrintData)
             .OrderBy(x => x.VotingCardType)
             .ToListAsync();
     }

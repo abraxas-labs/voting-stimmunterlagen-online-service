@@ -52,10 +52,9 @@ public class TestStartup : Startup
             .AddSingleton<IDmDocDataSerializer, DmDocJsonDataSerializer>()
             .AddSingleton<IDmDocDraftCleanupQueue, DmDocDraftCleanupQueue>();
 
-        var stimmregisterHttpClientMock = StimmregisterClientMock.CreateHttpClientMock();
         services.Configure<HttpClientFactoryOptions>(
             nameof(StimmregisterElectoralRegisterClient),
-            options => options.HttpMessageHandlerBuilderActions.Add(b => b.PrimaryHandler = stimmregisterHttpClientMock));
+            options => options.HttpMessageHandlerBuilderActions.Add(b => b.AdditionalHandlers.Add(StimmregisterClientMock.CreateHttpClientMock())));
     }
 
     protected override void ConfigureAuthentication(AuthenticationBuilder builder)

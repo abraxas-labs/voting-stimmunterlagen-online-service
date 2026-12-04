@@ -1,12 +1,12 @@
 {
   "doi": {
-    "CountingCircles": null,
     "Parent": null,
     "Root": null,
     "Children": null,
     "RootOfChildrenAndSelf": null,
     "ParentHierarchyEntries": null,
     "HierarchyEntries": null,
+    "CountingCircles": null,
     "Name": "Gossau updated",
     "ShortName": "MU GO",
     "AuthorityName": "Gossau",

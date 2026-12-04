@@ -221,6 +221,33 @@ public class UpdateAttachmentTest : BaseWriteableDbGrpcTest<AttachmentService.At
             "The political businesses step is not approved yet.");
     }
 
+    [Fact]
+    public async Task ShouldNotOverwriteStandardAttributesByUpdateAttachment()
+    {
+        var deliveryDate = DateTime.Now;
+        await ModifyDbEntities<Data.Models.Attachment>(
+            x => x.Id == Guid.Parse(AttachmentMockData.BundFutureApprovedGemeindeArneggId),
+            x => x.Station = 11);
+        await ModifyDbEntities<Data.Models.Attachment>(
+            x => x.Id == Guid.Parse(AttachmentMockData.BundFutureApprovedGemeindeArneggId),
+            x => x.State = Data.Models.AttachmentState.Delivered);
+        await ModifyDbEntities<Data.Models.Attachment>(
+            x => x.Id == Guid.Parse(AttachmentMockData.BundFutureApprovedGemeindeArneggId),
+            x => x.Category = Data.Models.AttachmentCategory.BallotEnvelopeStandard);
+        await ModifyDbEntities<Data.Models.Attachment>(
+            x => x.Id == Guid.Parse(AttachmentMockData.BundFutureApprovedGemeindeArneggId),
+            x => x.DeliveryReceivedOn = deliveryDate);
+        var req = NewValidRequest();
+        await GemeindeArneggElectionAdminClient.UpdateAsync(req);
+
+        var attachment = await RunOnDb(db => db.Attachments
+            .Where(x => x.Id == Guid.Parse(AttachmentMockData.BundFutureApprovedGemeindeArneggId))
+            .FirstOrDefaultAsync());
+        attachment!.DeliveryReceivedOn.Should().Be(new DateTime(year: deliveryDate.Year, month: deliveryDate.Month, day: deliveryDate.Day));
+        attachment!.Station.Should().Be(11);
+        attachment!.State.Should().Be(Data.Models.AttachmentState.Delivered);
+    }
+
     protected override async Task AuthorizationTestCall(AttachmentService.AttachmentServiceClient service)
     {
         await service.UpdateAsync(NewValidRequest());

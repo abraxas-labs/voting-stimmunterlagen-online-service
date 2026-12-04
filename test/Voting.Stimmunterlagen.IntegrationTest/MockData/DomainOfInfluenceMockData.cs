@@ -404,7 +404,6 @@ public static class DomainOfInfluenceMockData
             City = "Andwil",
             Country = "Schweiz",
         },
-        VotingCardColor = VotingCardColor.Green,
         CountingCircles = new List<DomainOfInfluenceCountingCircle>
         {
             new()

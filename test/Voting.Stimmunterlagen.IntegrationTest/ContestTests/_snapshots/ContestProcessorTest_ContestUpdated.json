@@ -582,7 +582,7 @@
         "VotingCardType": 1,
         "TemplateId": 1,
         "AllowCustom": true,
-        "VotingCardColor": 8
+        "VotingCardColor": 0
       },
       {
         "Name": "Kirchgemeinde Arnegg",

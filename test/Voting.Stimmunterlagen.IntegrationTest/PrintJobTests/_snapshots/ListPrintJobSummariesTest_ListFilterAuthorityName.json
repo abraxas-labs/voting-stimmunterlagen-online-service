@@ -56,7 +56,9 @@
       },
       "HasCommunalPoliticalBusinesses": true,
       "TemplateName": "template-100-swiss-arnegg",
-      "LastConfirmedStep": 8
+      "LastConfirmedStep": 8,
+      "ShippingAway": 3,
+      "ShippingMethod": 3
     },
     {
       "DomainOfInfluence": {
@@ -96,7 +98,9 @@
       "GenerateVotingCardsTriggered": null,
       "HasCommunalPoliticalBusinesses": true,
       "TemplateName": "template-001-swiss",
-      "LastConfirmedStep": 0
+      "LastConfirmedStep": 0,
+      "ShippingAway": 3,
+      "ShippingMethod": 3
     },
     {
       "DomainOfInfluence": {
@@ -136,7 +140,9 @@
       "GenerateVotingCardsTriggered": null,
       "HasCommunalPoliticalBusinesses": true,
       "TemplateName": "template-001-swiss",
-      "LastConfirmedStep": 1
+      "LastConfirmedStep": 1,
+      "ShippingAway": 3,
+      "ShippingMethod": 1
     }
   ]
 }

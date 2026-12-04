@@ -1,0 +1,66 @@
+<Project>
+
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+        <VotingStimmunterlagenProtoVersion>3.25.0</VotingStimmunterlagenProtoVersion>
+        <VotingBasisProtoVersion>1.144.0</VotingBasisProtoVersion>
+        <VotingStimmregisterProtoVersion>2.0.1</VotingStimmregisterProtoVersion>
+        <VotingLibVersion>23.0.0</VotingLibVersion>
+        <EfCoreVersion>10.0.15</EfCoreVersion>
+        <NpgsqlEfCoreVersion>10.0.3</NpgsqlEfCoreVersion>
+        <MsExtensionsVersion>10.0.15</MsExtensionsVersion>
+        <FluentValidationVersion>12.2.0</FluentValidationVersion>
+        <GrpcAspNetCoreVersion>2.85.0</GrpcAspNetCoreVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageVersion Include="AutoMapper" Version="16.3.0" />
+        <PackageVersion Include="AutoMapper.Extensions.EnumMapping" Version="6.0.1" />
+        <PackageVersion Include="coverlet.collector" Version="10.1.0" />
+        <PackageVersion Include="coverlet.msbuild" Version="10.1.0" />
+        <PackageVersion Include="CsvHelper" Version="33.1.0" />
+        <PackageVersion Include="FluentValidation" Version="$(FluentValidationVersion)" />
+        <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="$(FluentValidationVersion)" />
+        <PackageVersion Include="Grpc.AspNetCore" Version="$(GrpcAspNetCoreVersion)" />
+        <PackageVersion Include="Grpc.AspNetCore.Server.Reflection" Version="$(GrpcAspNetCoreVersion)" />
+        <PackageVersion Include="Grpc.AspNetCore.Web" Version="$(GrpcAspNetCoreVersion)" />
+        <PackageVersion Include="JunitXml.TestLogger" Version="8.1.0" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="$(EfCoreVersion)" />
+        <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="$(MsExtensionsVersion)" />
+        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+        <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(NpgsqlEfCoreVersion)" />
+        <PackageVersion Include="prometheus-net.AspNetCore" Version="8.2.1" />
+        <PackageVersion Include="prometheus-net.AspNetCore.Grpc" Version="8.2.1" />
+        <PackageVersion Include="prometheus-net.AspNetCore.HealthChecks" Version="8.2.1" />
+        <PackageVersion Include="RichardSzalay.MockHttp" Version="7.0.0" />
+        <PackageVersion Include="Roslynator.Analyzers" Version="5.0.1" />
+        <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
+        <PackageVersion Include="Serilog.Expressions" Version="5.0.0" />
+        <PackageVersion Include="StyleCop.Analyzers" Version="1.3.177-beta" />
+        <PackageVersion Include="Voting.Basis.Eventing.Proto" Version="$(VotingBasisProtoVersion)" />
+        <PackageVersion Include="Voting.Lib.Database" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.DmDoc" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.DocPipe" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.DokConnector" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.DokConnector.Testing" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Ech.Ech0045_4_0" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Ech.Ech0045_6_0" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Eventing" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Eventing.Testing" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Grpc" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Iam" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.ImageProcessing" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.ObjectStorage" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.ObjectStorage.Testing" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Prometheus" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Rest" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Scheduler" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Lib.Testing" Version="$(VotingLibVersion)" />
+        <PackageVersion Include="Voting.Stimmregister.Service.Proto" Version="$(VotingStimmregisterProtoVersion)" />
+        <PackageVersion Include="Voting.Stimmunterlagen.OfflineClient.Shared" Version="2.5.0" />
+        <PackageVersion Include="Voting.Stimmunterlagen.Proto" Version="$(VotingStimmunterlagenProtoVersion)" />
+        <PackageVersion Include="xunit" Version="2.9.3" />
+        <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    </ItemGroup>
+
+</Project>

@@ -82,7 +82,12 @@
           "ContestColor": 0,
           "DomainOfInfluenceColor": 0,
           "OverriddenColor": 0,
-          "EffectiveColor": 0
+          "EffectiveColor": 0,
+          "PrintData": {
+            "ShippingAway": 3,
+            "ShippingReturn": 3,
+            "ShippingMethod": 3
+          }
         }
       ]
     },
@@ -171,10 +176,15 @@
             "IncludeDomainOfInfluenceChurch": false,
             "IncludeDomainOfInfluenceSchool": false
           },
-          "ContestColor": 8,
+          "ContestColor": 0,
           "DomainOfInfluenceColor": 8,
           "OverriddenColor": 8,
-          "EffectiveColor": 8
+          "EffectiveColor": 8,
+          "PrintData": {
+            "ShippingAway": 3,
+            "ShippingReturn": 3,
+            "ShippingMethod": 3
+          }
         }
       ]
     },
@@ -260,7 +270,12 @@
           "ContestColor": 0,
           "DomainOfInfluenceColor": 0,
           "OverriddenColor": 0,
-          "EffectiveColor": 0
+          "EffectiveColor": 0,
+          "PrintData": {
+            "ShippingAway": 3,
+            "ShippingReturn": 3,
+            "ShippingMethod": 3
+          }
         }
       ]
     },
@@ -349,7 +364,12 @@
           "ContestColor": 0,
           "DomainOfInfluenceColor": 8,
           "OverriddenColor": 0,
-          "EffectiveColor": 8
+          "EffectiveColor": 8,
+          "PrintData": {
+            "ShippingAway": 3,
+            "ShippingReturn": 6,
+            "ShippingMethod": 1
+          }
         }
       ]
     },
@@ -435,7 +455,12 @@
           "ContestColor": 0,
           "DomainOfInfluenceColor": 0,
           "OverriddenColor": 0,
-          "EffectiveColor": 0
+          "EffectiveColor": 0,
+          "PrintData": {
+            "ShippingAway": 3,
+            "ShippingReturn": 2,
+            "ShippingMethod": 1
+          }
         }
       ]
     },
@@ -521,7 +546,12 @@
           "ContestColor": 0,
           "DomainOfInfluenceColor": 0,
           "OverriddenColor": 0,
-          "EffectiveColor": 0
+          "EffectiveColor": 0,
+          "PrintData": {
+            "ShippingAway": 1,
+            "ShippingReturn": 4,
+            "ShippingMethod": 2
+          }
         }
       ]
     },
@@ -607,7 +637,12 @@
           "ContestColor": 0,
           "DomainOfInfluenceColor": 0,
           "OverriddenColor": 0,
-          "EffectiveColor": 0
+          "EffectiveColor": 0,
+          "PrintData": {
+            "ShippingAway": 3,
+            "ShippingReturn": 3,
+            "ShippingMethod": 1
+          }
         }
       ]
     },
@@ -693,7 +728,12 @@
           "ContestColor": 0,
           "DomainOfInfluenceColor": 0,
           "OverriddenColor": 0,
-          "EffectiveColor": 0
+          "EffectiveColor": 0,
+          "PrintData": {
+            "ShippingAway": 3,
+            "ShippingReturn": 6,
+            "ShippingMethod": 1
+          }
         }
       ]
     }

@@ -33,9 +33,7 @@ public class ContestOrderNumberStateBuilder
             .Query()
             .SingleOrDefaultAsync();
 
-        var nextOrderNumber = contestOrderNumberState == null ||
-                              contestOrderNumberState.LastSetOrderNumber < _contestOrderNumberConfig.Min ||
-                              contestOrderNumberState.LastSetOrderNumber >= _contestOrderNumberConfig.Max
+        var nextOrderNumber = contestOrderNumberState == null || contestOrderNumberState.LastSetOrderNumber < _contestOrderNumberConfig.Min || contestOrderNumberState.LastSetOrderNumber >= _contestOrderNumberConfig.Max
             ? _contestOrderNumberConfig.Min
             : contestOrderNumberState.LastSetOrderNumber + 1;
 

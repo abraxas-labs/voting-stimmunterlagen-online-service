@@ -119,10 +119,10 @@ public class ContestService : Proto.V1.ContestService.ContestServiceBase
                 else
                 {
                     contestSummary.PrintJobState = printJobStates
-                    .Where(state => state != null)
-                    .Min(state => state == Data.Models.PrintJobState.Unspecified
-                    ? Data.Models.PrintJobState.Empty
-                    : state!.Value);
+                        .Where(state => state != null)
+                        .Min(state => state == Data.Models.PrintJobState.Unspecified
+                            ? Data.Models.PrintJobState.Empty
+                            : state!.Value);
                 }
             }
             else

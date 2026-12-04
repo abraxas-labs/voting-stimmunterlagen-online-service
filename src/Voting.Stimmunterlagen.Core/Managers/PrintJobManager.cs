@@ -238,13 +238,14 @@ public class PrintJobManager
         {
             var attachments = allRequiredAttachmentsByDoiId[printJob.DomainOfInfluenceId];
             var doi = doiById[printJob.DomainOfInfluenceId];
+            var votingCardLayout = doi.VotingCardLayouts!.FirstOrDefault();
 
             summaries.Add(new PrintJobSummary(
                 printJob,
                 attachments.Count(a => a.State is AttachmentState.Defined or AttachmentState.Delivered),
                 attachments.Count(a => a.State == AttachmentState.Delivered),
                 doi.PoliticalBusinessPermissionEntries!.Any(pb => pb.DomainOfInfluence!.Type.IsCommunal()),
-                doi.VotingCardLayouts!.FirstOrDefault()?.EffectiveTemplate?.Name ?? string.Empty,
+                votingCardLayout,
                 doi.StepStates!.MaxBy(x => x.Step)?.Step ?? Step.Unspecified));
         }
 

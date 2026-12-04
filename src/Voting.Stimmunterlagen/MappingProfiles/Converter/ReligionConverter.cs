@@ -8,9 +8,9 @@ namespace Voting.Stimmunterlagen.MappingProfiles.Converter;
 
 public class ReligionConverter : IValueConverter<Religion, string?>
 {
-    public string? Convert(Religion source, ResolutionContext context)
+    public string? Convert(Religion sourceMember, ResolutionContext context)
     {
-        return source switch
+        return sourceMember switch
         {
             Religion.Unspecified => string.Empty,
             Religion.Other => "000",

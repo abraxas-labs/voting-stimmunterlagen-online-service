@@ -13,7 +13,7 @@ public class PrintJobSummary
         int attachmentsDefinedCount,
         int attachmentsDeliveredCount,
         bool hasCommunalPoliticalBusinesses,
-        string templateName,
+        DomainOfInfluenceVotingCardLayout? cardLayout,
         Step lastConfirmedStep)
     {
         DomainOfInfluence = printJob.DomainOfInfluence;
@@ -24,7 +24,9 @@ public class PrintJobSummary
         AttachmentsDefinedCount = attachmentsDefinedCount;
         AttachmentsDeliveredCount = attachmentsDeliveredCount;
         HasCommunalPoliticalBusinesses = hasCommunalPoliticalBusinesses;
-        TemplateName = templateName;
+        TemplateName = cardLayout?.EffectiveTemplate?.Name ?? string.Empty;
+        ShippingAway = cardLayout?.PrintData?.ShippingAway ?? VotingCardShippingFranking.Unspecified;
+        ShippingMethod = cardLayout?.PrintData?.ShippingMethod ?? VotingCardShippingMethod.Unspecified;
         LastConfirmedStep = lastConfirmedStep;
     }
 
@@ -45,6 +47,10 @@ public class PrintJobSummary
     public bool HasCommunalPoliticalBusinesses { get; }
 
     public string TemplateName { get; }
+
+    public VotingCardShippingFranking ShippingAway { get; }
+
+    public VotingCardShippingMethod ShippingMethod { get; }
 
     public Step LastConfirmedStep { get; }
 }

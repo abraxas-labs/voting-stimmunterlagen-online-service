@@ -21,7 +21,7 @@ public static class TestSourcePaths
 
         do
         {
-            if (Directory.GetFiles(dir, "*.sln", SearchOption.TopDirectoryOnly).Length > 0)
+            if (Directory.GetFiles(dir, "*.slnx", SearchOption.TopDirectoryOnly).Length > 0)
             {
                 return dir;
             }

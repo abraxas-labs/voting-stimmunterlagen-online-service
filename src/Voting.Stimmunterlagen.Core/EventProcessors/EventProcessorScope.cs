@@ -3,6 +3,7 @@
 
 using System;
 using System.Data;
+using System.Threading;
 using System.Threading.Tasks;
 using EventStore.Client;
 using Microsoft.EntityFrameworkCore;
@@ -38,20 +39,20 @@ public sealed class EventProcessorScope : IEventProcessorScope, IDisposable
     public bool IsInReplay =>
         _isInReplay ?? throw new InvalidOperationException("currently not processing an event");
 
-    public async Task Begin(Position position, StreamPosition streamPosition)
+    public async Task Begin(Position position, StreamPosition streamPosition, CancellationToken cancellationToken)
     {
-        _transaction = await _dbContext.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead);
+        _transaction = await _dbContext.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead, cancellationToken);
         await SetLastProcessedPosition(position, streamPosition);
     }
 
-    public async Task Complete(Position position, StreamPosition streamPosition)
+    public async Task Complete(Position position, StreamPosition streamPosition, CancellationToken cancellationToken)
     {
         if (_transaction == null)
         {
             throw new InvalidOperationException("Event processing cannot complete when transaction is null");
         }
 
-        await _transaction.CommitAsync();
+        await _transaction.CommitAsync(cancellationToken);
         _isInReplay = null;
     }
 

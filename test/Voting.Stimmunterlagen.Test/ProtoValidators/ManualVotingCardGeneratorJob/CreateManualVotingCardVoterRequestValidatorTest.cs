@@ -33,6 +33,7 @@ public class CreateManualVotingCardVoterRequestValidatorTest : ProtoValidatorBas
             PersonId = "12345",
             Religion = Religion.Other,
             IsHouseholder = true,
+            Cause = "Neuausstellung",
         };
         customizer?.Invoke(req);
         return req;
@@ -70,6 +71,7 @@ public class CreateManualVotingCardVoterRequestValidatorTest : ProtoValidatorBas
         yield return New(x => x.DateOfBirth = null);
         yield return New(x => x.PersonId = string.Empty);
         yield return New(x => x.Religion = Religion.Unspecified);
+        yield return New(x => x.Cause = string.Empty);
     }
 
     protected override IEnumerable<CreateManualVotingCardVoterRequest> NotOkMessages()
@@ -96,5 +98,6 @@ public class CreateManualVotingCardVoterRequestValidatorTest : ProtoValidatorBas
         yield return New(x => x.LanguageOfCorrespondence = RandomStringUtil.GenerateAlphabetic(3));
         yield return New(x => x.PersonId = RandomStringUtil.GenerateSimpleSingleLineText(37));
         yield return New(x => x.Religion = (Religion)10);
+        yield return New(x => x.Cause = RandomStringUtil.GenerateSimpleSingleLineText(101));
     }
 }

@@ -79,6 +79,7 @@ public static class ManualVotingCardGeneratorJobMockData
                 VotingCardType = VotingCardType.Swiss,
                 DateOfBirth = "0",
                 ContestId = ContestMockData.BundFutureApprovedGuid,
+                Cause = "Zuzug aus Kanton ZH",
             },
         };
 

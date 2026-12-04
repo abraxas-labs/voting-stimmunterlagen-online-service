@@ -58,6 +58,7 @@
       "ResidenceApartmentId": null,
       "IsMinor": false,
       "DomainOfInfluences": null,
+      "Cause": "",
       "Id": "00000000-0000-0000-0000-000000000000"
     },
     {
@@ -118,6 +119,7 @@
       "ResidenceApartmentId": null,
       "IsMinor": false,
       "DomainOfInfluences": null,
+      "Cause": "",
       "Id": "00000000-0000-0000-0000-000000000000"
     },
     {
@@ -178,6 +180,7 @@
       "ResidenceApartmentId": null,
       "IsMinor": false,
       "DomainOfInfluences": null,
+      "Cause": "",
       "Id": "00000000-0000-0000-0000-000000000000"
     },
     {
@@ -238,6 +241,7 @@
       "ResidenceApartmentId": null,
       "IsMinor": false,
       "DomainOfInfluences": null,
+      "Cause": "",
       "Id": "00000000-0000-0000-0000-000000000000"
     },
     {
@@ -298,6 +302,7 @@
       "ResidenceApartmentId": null,
       "IsMinor": false,
       "DomainOfInfluences": null,
+      "Cause": "",
       "Id": "00000000-0000-0000-0000-000000000000"
     },
     {
@@ -358,6 +363,7 @@
       "ResidenceApartmentId": null,
       "IsMinor": false,
       "DomainOfInfluences": null,
+      "Cause": "",
       "Id": "00000000-0000-0000-0000-000000000000"
     },
     {
@@ -418,6 +424,7 @@
       "ResidenceApartmentId": null,
       "IsMinor": false,
       "DomainOfInfluences": null,
+      "Cause": "",
       "Id": "00000000-0000-0000-0000-000000000000"
     }
   ]

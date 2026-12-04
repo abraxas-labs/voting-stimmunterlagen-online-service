@@ -17,7 +17,7 @@ public class CreateAttachmentRequestValidatorTest : ProtoValidatorBaseTest<Creat
         yield return New(x => x.Name = RandomStringUtil.GenerateComplexSingleLineText(1));
         yield return New(x => x.Name = RandomStringUtil.GenerateComplexSingleLineText(300));
         yield return New(x => x.Color = string.Empty);
-        yield return New(x => x.Color = RandomStringUtil.GenerateComplexSingleLineText(20));
+        yield return New(x => x.Color = RandomStringUtil.GenerateComplexSingleLineText(50));
         yield return New(x => x.Supplier = RandomStringUtil.GenerateComplexMultiLineText(1));
         yield return New(x => x.Supplier = RandomStringUtil.GenerateComplexMultiLineText(300));
         yield return New(x => x.PoliticalBusinessIds.Clear());
@@ -31,7 +31,7 @@ public class CreateAttachmentRequestValidatorTest : ProtoValidatorBaseTest<Creat
     {
         yield return New(x => x.Name = string.Empty);
         yield return New(x => x.Name = RandomStringUtil.GenerateComplexSingleLineText(301));
-        yield return New(x => x.Color = RandomStringUtil.GenerateComplexSingleLineText(21));
+        yield return New(x => x.Color = RandomStringUtil.GenerateComplexSingleLineText(51));
         yield return New(x => x.Supplier = string.Empty);
         yield return New(x => x.Supplier = RandomStringUtil.GenerateComplexSingleLineText(301));
         yield return New(x => x.DeliveryPlannedOn = null);

@@ -18,7 +18,7 @@ public class VotingCardStoreMock : IVotingCardStore
 
     public void AssertFileNotWritten(string messageId, string fileName) => _writtenFilesByMessageId.GetValueOrDefault(messageId).Should().NotContain(fileName);
 
-    public Task SaveVotingCards(string fileName, Stream stream, string messageId, CancellationToken ct)
+    public Task SaveVotingCards(string fileName, Stream content, string messageId, CancellationToken ct)
     {
         _writtenFilesByMessageId.Add(messageId, fileName);
         return Task.CompletedTask;

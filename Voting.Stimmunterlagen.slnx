@@ -1,0 +1,50 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="DebugUpdateSnapshots" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Folder Name="/config/">
+    <File Path=".dockerignore" />
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path=".gitlab-ci.yml" />
+    <File Path=".releaserc.json" />
+    <File Path="config/CodeAnalysis.props" />
+    <File Path="config/Common.props" />
+    <File Path="config/project.ruleset" />
+    <File Path="config/stylecop.json" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="docker-compose.yml" />
+    <File Path="Dockerfile" />
+    <File Path="dotnet-tools.json" />
+    <File Path="global.json" />
+    <File Path="README-internal.md" />
+    <File Path="readme.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Voting.Stimmunterlagen.Core/Voting.Stimmunterlagen.Core.csproj">
+      <BuildType Solution="DebugUpdateSnapshots|*" Project="Debug" />
+    </Project>
+    <Project Path="src/Voting.Stimmunterlagen.Data/Voting.Stimmunterlagen.Data.csproj">
+      <BuildType Solution="DebugUpdateSnapshots|*" Project="Debug" />
+    </Project>
+    <Project Path="src/Voting.Stimmunterlagen.Ech/Voting.Stimmunterlagen.Ech.csproj">
+      <BuildType Solution="DebugUpdateSnapshots|*" Project="Debug" />
+    </Project>
+    <Project Path="src/Voting.Stimmunterlagen.EVoting/Voting.Stimmunterlagen.EVoting.csproj">
+      <BuildType Solution="DebugUpdateSnapshots|*" Project="Debug" />
+    </Project>
+    <Project Path="src/Voting.Stimmunterlagen/Voting.Stimmunterlagen.csproj">
+      <BuildType Solution="DebugUpdateSnapshots|*" Project="Debug" />
+    </Project>
+  </Folder>
+  <Folder Name="/test/">
+    <File Path="test/Directory.Build.props" />
+    <Project Path="test/Voting.Stimmunterlagen.Core.Test/Voting.Stimmunterlagen.Core.Test.csproj" />
+    <Project Path="test/Voting.Stimmunterlagen.Ech.Test/Voting.Stimmunterlagen.Ech.Test.csproj" />
+    <Project Path="test/Voting.Stimmunterlagen.IntegrationTest/Voting.Stimmunterlagen.IntegrationTest.csproj" />
+    <Project Path="test/Voting.Stimmunterlagen.Test/Voting.Stimmunterlagen.Test.csproj" />
+  </Folder>
+</Solution>

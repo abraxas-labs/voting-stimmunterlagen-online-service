@@ -38,7 +38,9 @@
       "GenerateVotingCardsTriggered": null,
       "HasCommunalPoliticalBusinesses": true,
       "TemplateName": "template-003-others",
-      "LastConfirmedStep": 0
+      "LastConfirmedStep": 0,
+      "ShippingAway": 3,
+      "ShippingMethod": 1
     },
     {
       "DomainOfInfluence": {
@@ -78,7 +80,9 @@
       "GenerateVotingCardsTriggered": null,
       "HasCommunalPoliticalBusinesses": true,
       "TemplateName": "template-001-swiss",
-      "LastConfirmedStep": 0
+      "LastConfirmedStep": 0,
+      "ShippingAway": 3,
+      "ShippingMethod": 1
     }
   ]
 }

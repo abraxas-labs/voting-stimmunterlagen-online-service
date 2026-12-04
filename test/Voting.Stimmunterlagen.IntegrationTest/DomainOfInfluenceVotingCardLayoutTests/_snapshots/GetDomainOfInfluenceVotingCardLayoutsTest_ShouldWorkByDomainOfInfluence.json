@@ -25,10 +25,15 @@
         "IncludeDomainOfInfluenceChurch": false,
         "IncludeDomainOfInfluenceSchool": false
       },
-      "ContestColor": 8,
+      "ContestColor": 0,
       "DomainOfInfluenceColor": 0,
       "OverriddenColor": 8,
-      "EffectiveColor": 8
+      "EffectiveColor": 8,
+      "PrintData": {
+        "ShippingAway": 3,
+        "ShippingReturn": 3,
+        "ShippingMethod": 3
+      }
     }
   ]
 }

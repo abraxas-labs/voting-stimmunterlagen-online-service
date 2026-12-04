@@ -2355,6 +2355,33 @@
             "color": null
           },
           {
+            "bfs": "8311",
+            "name": "ZZ_SU_Amden",
+            "logo": "",
+            "template": "Templates/SG_eVoting_Post.cshtml",
+            "etemplate": "Templates/SG_eVoting_Post.cshtml",
+            "pollOpening": "12.01.2020 00:00:00",
+            "pollClosing": "13.01.2020 00:00:00",
+            "deliveryType": "A",
+            "forwardDeliveryType": "B1",
+            "returnDeliveryType": "A",
+            "returnDeliveryAddress": {
+              "plz": "9999",
+              "municipality": "Test",
+              "street": "Teststrasse",
+              "addressField1": "Test1",
+              "addressField2": "Test2",
+              "addressAddition": "",
+              "country": "Schweiz"
+            },
+            "textBlocks": null,
+            "eTextBlocks": null,
+            "vcteVotingFingerprint": null,
+            "attachmentStations": "",
+            "stistat": false,
+            "color": null
+          },
+          {
             "bfs": "",
             "name": "Zweckverband ARA Gossau",
             "logo": null,

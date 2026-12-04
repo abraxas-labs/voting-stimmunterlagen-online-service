@@ -132,7 +132,6 @@
                 left: 108mm;
                 padding-left: 18mm;
                 padding-top:26mm;
-                border-top-color: rgb(160, 240, 160);
                 border-top-width: 2.5mm;
                 border-style: solid none none none;
                 width:71mm;
@@ -376,6 +375,8 @@
                         var personId = "";
                         var languageMap = new[] {"de", "fr", "it", "rm"};
                         var themeColor = "rgb(217, 255, 217)";
+                        var themeDarkColor = "rgb(70, 200, 70)";
+
                         dynamic nationality = null;
                         dynamic municipality = null;
 
@@ -396,6 +397,22 @@
                         }
                         if(municipality != null && municipality.color != null) {
                             themeColor = $"rgb({municipality.color.red}, {municipality.color.green}, {municipality.color.blue})";
+
+                            var themeDarkColorTupleByMunicipalityColor = new Dictionary<(int red, int green, int blue), (int red, int green, int blue)>
+                            {
+                                { (204, 255, 255), (0, 178, 178) }, // Blue
+                                { (255, 255, 204), (217, 217, 50) }, // Yellow
+                                { (255, 230, 255), (255, 102, 190) }, // Pink
+                                { (217, 255, 217), (70, 200, 70) }, // Green
+                                { (255, 230, 208), (255, 134, 20) }, // Orange
+                                { (225, 214, 235), (106, 50, 159) }, // Purple
+                            };
+
+                            var key = ((int)municipality.color.red, (int)municipality.color.green, (int)municipality.color.blue);
+                            if (themeDarkColorTupleByMunicipalityColor.TryGetValue(key, out var themeDarkColorTuple))
+                            {
+                                themeDarkColor = $"rgb({themeDarkColorTuple.red}, {themeDarkColorTuple.green}, {themeDarkColorTuple.blue})";
+                            }
                         }
                     }
                     @if(nationality != null && municipality != null){
@@ -432,7 +449,7 @@
                             </div>
                         </div>
                     }
-                    <div class="sender-address">
+                    <div class="sender-address" style="border-top-color: @themeDarkColor">
                         @if(municipality != null && municipality.returnDeliveryAddress != null){
                             <span class="row">@municipality.returnDeliveryAddress.addressField1</span>
                             <span class="row">Briefliche Stimmabgabe</span>
@@ -569,9 +586,9 @@
                     </div>
                     <div class="content e-voting no-page-break-inside">
                         <div class="content content-line">
-                            <div><b>Helpdesk:</b> Montag - Freitag 08:30 Uhr - 11:30 Uhr und 14:00 Uhr - 16:00 Uhr, Tel.: +41 58 229 10 10, E-Mail: evoting@sg.ch</div>
-                            <div><b>Helpdesk:</b> Du lundi au vendredi, de 08h30 à 11h30 et de 14h00 à 16h00, Tél.: +41 58 229 10 10, courriel: evoting@sg.ch</div>
-                            <div><b>Helpdesk:</b> lunedì - venerdì dalle 08:30 alle 11:30 e dalle 14:00 alle 16:00, Tel.: +41 58 229 10 10, indirizzo mail: evoting@sg.ch</div>
+                            <div><b>Helpdesk:</b> Montag - Freitag 08:30 Uhr - 11:30 Uhr und 14:00 Uhr - 16:00 Uhr unter support.sg.ch/evoting oder +41 58 229 10 10.</div>
+                            <div><b>Helpdesk:</b> Lundi - vendredi, 08h30 - 11h30 et 14h00 - 16h00, via support.sg.ch/evoting ou au +41 58 229 10 10.</div>
+                            <div><b>Helpdesk:</b> Lunedì - Venerdì 08:30 - 11:30 e 14:00 - 16:00 all’indirizzo support.sg.ch/evoting o +41 58 229 10 10.</div>
                         </div>
                         <br />
                         <div class="content content-line">

@@ -26,8 +26,10 @@ public class VoterModelBuilder : IEntityTypeConfiguration<Voter>,
             {
                 y.OwnsOne(z => z.Authority, a =>
                 {
-                    a.OwnsOne(b => b.Organisation);
-                    a.OwnsOne(b => b.Country);
+                    // explicit short key names, otherwise the generated names exceed the max identifier length
+                    // and get truncated to the same column name, which breaks the model snapshot.
+                    a.OwnsOne(b => b.Organisation, b => b.WithOwner().HasForeignKey("VoterId"));
+                    a.OwnsOne(b => b.Country, b => b.WithOwner().HasForeignKey("VoterId"));
                 });
                 y.OwnsOne(z => z.Address);
             });

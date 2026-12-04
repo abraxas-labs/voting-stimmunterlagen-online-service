@@ -5,6 +5,7 @@ using System;
 using System.IO;
 using System.Net.Http;
 using System.Threading;
+using System.Threading.Tasks;
 using Grpc.Core;
 using Moq;
 using RichardSzalay.MockHttp;
@@ -21,14 +22,20 @@ public static class StimmregisterClientMock
     private static readonly string TestFile1Content = File.ReadAllText(Ech0045TestFiles.File1);
     private static readonly string StistatTestFile1Content = File.ReadAllText(StistatTestFiles.File1);
 
-    public static HttpMessageHandler CreateHttpClientMock()
+    /// <summary>
+    /// Creates a delegating handler which responds with mocked data without calling the inner handler.
+    /// A delegating handler is used instead of replacing the primary handler,
+    /// since certificate pinning can only be attached to a real primary handler.
+    /// </summary>
+    /// <returns>The mocked delegating handler.</returns>
+    public static DelegatingHandler CreateHttpClientMock()
     {
         var mock = new MockHttpMessageHandler();
         mock.When("*/v1/export/ech-0045")
             .Respond("text/xml", TestFile1Content);
         mock.When("*/v1/export/stistat")
             .Respond("text/csv", StistatTestFile1Content);
-        return mock;
+        return new MockDelegatingHandler(mock);
     }
 
     public static void ConfigureFilterClientMock(Mock<FilterService.FilterServiceClient> mock)
@@ -98,5 +105,18 @@ public static class StimmregisterClientMock
 
                 return GrpcTestUtils.CreateAsyncUnaryCall<FilterServiceCreateVersionResponse>(StatusCode.NotFound);
             });
+    }
+
+    private sealed class MockDelegatingHandler : DelegatingHandler
+    {
+        private readonly HttpMessageInvoker _mockInvoker;
+
+        public MockDelegatingHandler(HttpMessageHandler mockHandler)
+        {
+            _mockInvoker = new HttpMessageInvoker(mockHandler, false);
+        }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => _mockInvoker.SendAsync(request, cancellationToken);
     }
 }

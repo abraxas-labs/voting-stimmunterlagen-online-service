@@ -167,6 +167,9 @@ public class Voter : BaseEntity
 
     public ICollection<VoterDomainOfInfluence>? DomainOfInfluences { get; set; }
 
+    [MaxLength(100)]
+    public string? Cause { get; set; } = string.Empty;
+
     public string? GetGroupValue(VotingCardGroup group)
     {
         return group switch

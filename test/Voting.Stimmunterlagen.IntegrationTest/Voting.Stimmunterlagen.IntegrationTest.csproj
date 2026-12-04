@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
-    <PackageReference Include="RichardSzalay.MockHttp" Version="7.0.0" />
-    <PackageReference Include="Voting.Lib.Eventing.Testing" Version="$(VotingLibVersion)" />
-    <PackageReference Include="Voting.Lib.ObjectStorage.Testing" Version="$(VotingLibVersion)" />
-    <PackageReference Include="Voting.Lib.DokConnector.Testing" Version="$(VotingLibVersion)" />
+    <PackageReference Include="RichardSzalay.MockHttp" />
+    <PackageReference Include="Voting.Lib.Eventing.Testing" />
+    <PackageReference Include="Voting.Lib.ObjectStorage.Testing" />
+    <PackageReference Include="Voting.Lib.DokConnector.Testing" />
   </ItemGroup>
 
   <ItemGroup>

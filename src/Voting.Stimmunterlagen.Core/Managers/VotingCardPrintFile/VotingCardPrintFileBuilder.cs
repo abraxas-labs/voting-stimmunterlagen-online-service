@@ -190,11 +190,15 @@ public class VotingCardPrintFileBuilder
         bool sendVotingCardsToDomainOfInfluenceReturnAddress,
         VotingCardShippingMethod shippingMethod)
     {
-        var mappedShippingMethod = isEVotingVotingCard
-            ? DefaultEVotingShippingMethod
-            : !sendVotingCardsToDomainOfInfluenceReturnAddress
-            ? shippingMethod
-            : VotingCardShippingMethod.OnlyPrintingPackagingToMunicipality;
+        var mappedShippingMethod = shippingMethod;
+        if (isEVotingVotingCard)
+        {
+            mappedShippingMethod = DefaultEVotingShippingMethod;
+        }
+        else if (sendVotingCardsToDomainOfInfluenceReturnAddress)
+        {
+            mappedShippingMethod = VotingCardShippingMethod.OnlyPrintingPackagingToMunicipality;
+        }
 
         return mappedShippingMethod switch
         {

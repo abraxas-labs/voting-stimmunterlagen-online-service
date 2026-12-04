@@ -168,7 +168,7 @@ public class SetContestVotingCardLayoutTest : BaseWriteableDbGrpcTest<ContestVot
         unaffectedLayout.DomainOfInfluenceTemplateId.Should().Be(DmDocServiceMock.TemplateSwiss.Id);
         unaffectedLayout.OverriddenTemplateId.Should().Be(DmDocServiceMock.TemplateOthers.Id);
         unaffectedLayout.AllowCustom.Should().BeTrue();
-        unaffectedLayout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Green);
+        unaffectedLayout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
         unaffectedLayout.DomainOfInfluenceVotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
         unaffectedLayout.OverriddenVotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
 

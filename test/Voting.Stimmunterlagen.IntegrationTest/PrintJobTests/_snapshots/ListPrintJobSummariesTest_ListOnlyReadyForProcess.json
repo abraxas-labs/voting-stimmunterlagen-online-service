@@ -41,7 +41,9 @@
       "GenerateVotingCardsTriggered": null,
       "HasCommunalPoliticalBusinesses": true,
       "TemplateName": "template-100-swiss-arnegg",
-      "LastConfirmedStep": 0
+      "LastConfirmedStep": 0,
+      "ShippingAway": 3,
+      "ShippingMethod": 3
     }
   ]
 }

@@ -53,13 +53,6 @@
         "invoice_reference_number": "333994573",
         "franking_licence_away_number": "73011100",
         "franking_licence_return_number": "339302122"
-      },
-      "voting_card_color": {
-        "name": "Green",
-        "cyan": 15,
-        "magenta": 0,
-        "yellow": 15,
-        "key": 0
       }
     },
     "data_stimmunterlagen": {

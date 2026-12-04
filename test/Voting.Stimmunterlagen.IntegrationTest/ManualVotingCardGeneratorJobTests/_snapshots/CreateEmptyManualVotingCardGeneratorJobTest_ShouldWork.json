@@ -40,7 +40,7 @@
       "ShippingMethod": 3,
       "ShippingVotingCardsToDeliveryAddress": false
     },
-    "VotingCardColor": 8,
+    "VotingCardColor": 0,
     "Id": "00000000-0000-0000-0000-000000000000"
   },
   "LayoutId": "00000000-0000-0000-0000-000000000000",

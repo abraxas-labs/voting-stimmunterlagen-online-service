@@ -1,4 +1,4 @@
-# ✨ Changelog (`v2.68.0`)
+# ✨ Changelog (`v2.74.4`)
 
 All notable changes to this project will be documented in this file.
 
@@ -8,11 +8,130 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Version Info
 
 ```text
-This version -------- v2.68.0
-Previous version ---- v2.67.4
+This version -------- v2.74.4
+Previous version ---- v2.68.0
 Initial version ----- v2.5.1
-Total commits ------- 5
+Total commits ------- 16
 ```
+
+## [v2.74.4] - 2026-12-04
+
+### :arrows_counterclockwise: Changed
+
+- voting-lib version: resolve dev branch
+
+## [v2.74.3] - 2026-12-01
+
+### 🔄 Changed
+
+- replace helpdesk channel from e-mail to external e-voting support page
+
+### ❌ Removed
+
+- heldesk channel e-mail address
+
+## [v2.74.2] - 2026-11-26
+
+### :arrows_counterclockwise: Changed
+
+- TemplateDataBuilder: allow unspecified
+- 20261109101909_NoUndefinedVotingCardLayoutColor: revert update of UNSPECIFIED colors
+- EnumProfile: change standart color to UNSPECIFIED
+- Adjust Integration Tests
+
+## [v2.74.1] - 2026-11-25
+
+### 🔄 Changed
+
+- update lib to correctly report event processing progress
+
+## [v2.74.0] - 2026-11-25
+
+### 🔄 Changed
+
+- update to .net 10
+
+## [v2.73.1] - 2026-11-18
+
+### :arrows_counterclockwise: Changed
+
+- ApprovePoliticalBusinessStepManger: changed method CanCreateStandardEnvelope. Only manager roles from doi type ch, ct and bz canot create standard envelopes. All other maner's can create standard enverlopes.
+
+## [v2.73.0] - 2026-11-16
+
+### :new: Added
+
+- db migration: ManualVotingCardVoterCause
+
+### :arrows_counterclockwise: Changed
+
+- Voter Model: Added Cause wich can be defined by generating manual voting card
+- Snapshot output of tests with added Cause
+
+## [v2.72.0] - 2026-11-13
+
+### :arrows_counterclockwise: Changed
+
+- update proto version with new validation
+
+## [v2.71.1] - 2026-11-13
+
+### :arrows_counterclockwise: Changed
+
+- TemplateDataBuilder: define Unspecified as unsupported Color
+- EnumProfile: change default Color to Green for Unspecified, Chamois and Gold
+
+## [v2.71.0] - 2026-11-10
+
+### :arrows_counterclockwise: Changed
+
+- DomainOfInfluenceVotingCardLayoutManager: add Printdata for List Data
+- PrintJobManager: add ShippingAway and ShippingMethod from Printdata to PrintJobSummary
+- Model PrintJobSummary: enhance model with shippingAway and shippingMethod
+
+###
+
+## [v2.70.0] - 2026-11-10
+
+### :arrows_counterclockwise: Changed
+
+- TestDomainOfInfluenceConfig.json: update according new e-voting domain of influence
+
+## [v2.69.0] - 2026-11-04
+
+### :arrows_counterclockwise: Changed
+
+- AttachmentManager: new method CreateStandardBallotEnvelope
+- AppovePoliticalBusinessStepManager: new method HasStandardEnvelope to check if standard envelope is already set. New method SetStandardAttachment creation of standard envelope attachment. Changed method SetApproved to set standard attachment if approved.
+
+## [v2.68.4] - 2026-09-23
+
+### :arrows_counterclockwise: Changed
+
+- DomainOfInfluenceVotingCardLayoutManager: if db value of OverridernVotingCardColor is null treat it as VotingCardColor.Undefined for comparison.
+- Tests ShouldNotThrowIfNotAllowCustomAndOnlyUpdateConfiguration and ShouldNotThrowIfNotAllowCustomAndOnlyUpdateConfigurationWithNullValues: correct initialization of test and assertion of the layout values.
+
+## [v2.68.3] - 2026-09-23
+
+### :new: Added
+
+- apropriate test ShouldNotThrowIfNotAllowCustomAndOnlyUpdateConfigurationWithNullValue: for updates with AllowCustom Flag set to false.
+
+### :arrows_counterclockwise: Changed
+
+- DomainOfInfluenceVotingCardLayoutManager: use overriden values for template or color has changed comparison.
+
+## [v2.68.2] - 2026-09-22
+
+### :arrows_counterclockwise: Changed
+
+- DomainOfInfluenceVotingCardLayoutManager: always allow to override DataConfiguration
+
+## [v2.68.1] - 2026-09-22
+
+### 🔄 Changed
+
+- use custom theme block color in e-voting template
 
 ## [v2.68.0] - 2026-09-16
 

@@ -23,7 +23,11 @@ public class AppContext
 
     public bool IsPrintJobManagementApp
     {
-        get => _isPrintJobManagementApp;
+        get
+        {
+            return _isPrintJobManagementApp;
+        }
+
         private set
         {
             if (value)
@@ -37,7 +41,11 @@ public class AppContext
 
     public bool IsVotingDocumentsApp
     {
-        get => _isVotingDocumentsApp;
+        get
+        {
+            return _isVotingDocumentsApp;
+        }
+
         private set
         {
             if (value)

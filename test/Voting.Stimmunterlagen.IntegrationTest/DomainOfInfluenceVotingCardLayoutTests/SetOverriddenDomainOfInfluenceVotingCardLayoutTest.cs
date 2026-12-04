@@ -51,7 +51,7 @@ public class SetOverriddenDomainOfInfluenceVotingCardLayoutTest :
         layout.DomainOfInfluenceTemplateId.Should().BeNull();
         layout.OverriddenTemplateId.Should().Be(DmDocServiceMock.TemplateSwissArneggNotSeeded.Id);
         layout.EffectiveTemplateId.Should().Be(DmDocServiceMock.TemplateSwissArneggNotSeeded.Id);
-        layout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Green);
+        layout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
         layout.DomainOfInfluenceVotingCardColor.Should().BeNull();
         layout.OverriddenVotingCardColor.Should().Be(Data.Models.VotingCardColor.Yellow);
         layout.EffectiveVotingCardColor.Should().Be(Data.Models.VotingCardColor.Yellow);
@@ -96,7 +96,7 @@ public class SetOverriddenDomainOfInfluenceVotingCardLayoutTest :
         layout.DomainOfInfluenceTemplateId.Should().BeNull();
         layout.OverriddenTemplateId.Should().BeNull();
         layout.EffectiveTemplateId.Should().Be(DmDocServiceMock.TemplateSwiss.Id);
-        layout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Green);
+        layout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
         layout.DomainOfInfluenceVotingCardColor.Should().BeNull();
         layout.OverriddenVotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
         layout.EffectiveVotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
@@ -118,7 +118,81 @@ public class SetOverriddenDomainOfInfluenceVotingCardLayoutTest :
     }
 
     [Fact]
-    public async Task ShouldThrowIfNotAllowCustom()
+    public async Task ShouldNotThrowIfNotAllowCustomAndOnlyUpdateConfiguration()
+    {
+        await ModifyDbEntities<Data.Models.DomainOfInfluenceVotingCardLayout>(
+         l => l.VotingCardType == Data.Models.VotingCardType.Swiss && l.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid,
+         l => l.AllowCustom = false);
+        await ModifyDbEntities<Data.Models.DomainOfInfluenceVotingCardLayout>(
+         l => l.VotingCardType == Data.Models.VotingCardType.Swiss && l.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid,
+         l => l.DataConfiguration = new());
+
+        await GemeindeArneggElectionAdminClient.SetOverriddenLayoutAsync(new SetOverriddenDomainOfInfluenceVotingCardLayoutRequest
+        {
+            TemplateId = DmDocServiceMock.TemplateSwissArnegg.Id,
+            VotingCardType = VotingCardType.Swiss,
+            DomainOfInfluenceId = DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggId,
+            DataConfiguration = new(),
+            Color = VotingCardColor.Green,
+        });
+
+        var layout = await RunOnDb(db => db.DomainOfInfluenceVotingCardLayouts
+            .SingleAsync(x =>
+                x.VotingCardType == Data.Models.VotingCardType.Swiss
+                && x.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid));
+        layout.AllowCustom.Should().BeFalse();
+        layout.OverriddenVotingCardColor.Should().Be(Data.Models.VotingCardColor.Green);
+        layout.OverriddenTemplateId.Should().Be(DmDocServiceMock.TemplateSwissArnegg.Id);
+        layout.DataConfiguration.IncludePersonId.Should().BeTrue();
+        layout.DataConfiguration.IncludeDateOfBirth.Should().BeTrue();
+        layout.DataConfiguration.IncludeIsHouseholder.Should().BeFalse();
+        layout.DataConfiguration.IncludeReligion.Should().BeFalse();
+        layout.DataConfiguration.IncludeDomainOfInfluenceChurch.Should().BeFalse();
+        layout.DataConfiguration.IncludeDomainOfInfluenceSchool.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task ShouldNotThrowIfNotAllowCustomAndOnlyUpdateConfigurationWithNullValues()
+    {
+        await ModifyDbEntities<Data.Models.DomainOfInfluenceVotingCardLayout>(
+         l => l.VotingCardType == Data.Models.VotingCardType.Swiss && l.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid,
+         l => l.AllowCustom = false);
+        await ModifyDbEntities<Data.Models.DomainOfInfluenceVotingCardLayout>(
+         l => l.VotingCardType == Data.Models.VotingCardType.Swiss && l.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid,
+         l => l.OverriddenVotingCardColor = null);
+        await ModifyDbEntities<Data.Models.DomainOfInfluenceVotingCardLayout>(
+         l => l.VotingCardType == Data.Models.VotingCardType.Swiss && l.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid,
+         l => l.OverriddenTemplateId = null);
+        await ModifyDbEntities<Data.Models.DomainOfInfluenceVotingCardLayout>(
+         l => l.VotingCardType == Data.Models.VotingCardType.Swiss && l.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid,
+         l => l.OverriddenTemplate = null);
+
+        await GemeindeArneggElectionAdminClient.SetOverriddenLayoutAsync(new SetOverriddenDomainOfInfluenceVotingCardLayoutRequest
+        {
+            TemplateId = null,
+            VotingCardType = VotingCardType.Swiss,
+            DomainOfInfluenceId = DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggId,
+            DataConfiguration = new(),
+            Color = VotingCardColor.Unspecified,
+        });
+
+        var layout = await RunOnDb(db => db.DomainOfInfluenceVotingCardLayouts
+            .SingleAsync(x =>
+                x.VotingCardType == Data.Models.VotingCardType.Swiss
+                && x.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid));
+        layout.AllowCustom.Should().BeFalse();
+        layout.OverriddenVotingCardColor.Should().BeNull();
+        layout.OverriddenTemplateId.Should().BeNull();
+        layout.DataConfiguration.IncludePersonId.Should().BeTrue();
+        layout.DataConfiguration.IncludeDateOfBirth.Should().BeTrue();
+        layout.DataConfiguration.IncludeIsHouseholder.Should().BeFalse();
+        layout.DataConfiguration.IncludeReligion.Should().BeFalse();
+        layout.DataConfiguration.IncludeDomainOfInfluenceChurch.Should().BeFalse();
+        layout.DataConfiguration.IncludeDomainOfInfluenceSchool.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task ShouldThrowIfNotAllowCustomAndChangedTemplate()
     {
         await ModifyDbEntities<Data.Models.DomainOfInfluenceVotingCardLayout>(
          l => l.VotingCardType == Data.Models.VotingCardType.Swiss && l.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid,
@@ -131,6 +205,25 @@ public class SetOverriddenDomainOfInfluenceVotingCardLayoutTest :
                 DomainOfInfluenceId = DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggId,
                 DataConfiguration = new(),
                 Color = VotingCardColor.Green,
+            }),
+            StatusCode.InvalidArgument,
+            "custom layout is not allowed");
+    }
+
+    [Fact]
+    public async Task ShouldThrowIfNotAllowCustomAndChangedColor()
+    {
+        await ModifyDbEntities<Data.Models.DomainOfInfluenceVotingCardLayout>(
+         l => l.VotingCardType == Data.Models.VotingCardType.Swiss && l.DomainOfInfluenceId == DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggGuid,
+         l => l.AllowCustom = false);
+        await AssertStatus(
+            async () => await GemeindeArneggElectionAdminClient.SetOverriddenLayoutAsync(new SetOverriddenDomainOfInfluenceVotingCardLayoutRequest
+            {
+                TemplateId = DmDocServiceMock.TemplateSwissArnegg.Id,
+                VotingCardType = VotingCardType.Swiss,
+                DomainOfInfluenceId = DomainOfInfluenceMockData.ContestBundFutureApprovedGemeindeArneggId,
+                DataConfiguration = new(),
+                Color = VotingCardColor.Blue,
             }),
             StatusCode.InvalidArgument,
             "custom layout is not allowed");

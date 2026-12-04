@@ -245,6 +245,7 @@ public class VotingCardLayoutBuilderTest : BaseWriteableDbTest
                 ShippingReturn = Abraxas.Voting.Basis.Shared.V1.VotingCardShippingFranking.B2,
                 ShippingVotingCardsToDeliveryAddress = true,
             },
+            VotingCardColor = Abraxas.Voting.Basis.Shared.V1.VotingCardColor.Green,
         });
         var contestDomainOfInfluencesAfterUpdate = await RunOnDb(
             db => db.ContestDomainOfInfluences.Where(x => x.BasisDomainOfInfluenceId == id).Include(x => x.VotingCardLayouts).ToListAsync());

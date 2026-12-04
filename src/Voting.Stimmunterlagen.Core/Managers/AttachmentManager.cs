@@ -205,6 +205,47 @@ public class AttachmentManager
         return attachment.Id;
     }
 
+    public async Task CreateStandardBallotEnvelope(Guid domainOfInfluneceId, DateTime? deliveryDate, List<PoliticalBusiness>? pbids)
+    {
+        if (pbids == null)
+        {
+            return;
+        }
+
+        // standard envelopes are always on stock in print centre and for this they are already delivered and always in station 11.
+        var attachment = new Attachment()
+        {
+            DomainOfInfluenceId = domainOfInfluneceId,
+            Category = AttachmentCategory.BallotEnvelopeStandard,
+            Name = "Standard Stimmzettelcouvert",
+            Format = AttachmentFormat.A5,
+            Color = "CTG73",
+            Supplier = "Abraxas",
+            Station = 11,
+            OrderedCount = 100000,
+            State = AttachmentState.Delivered,
+            DeliveryPlannedOn = deliveryDate ?? _clock.UtcNow,
+            DeliveryReceivedOn = _clock.UtcNow,
+        };
+
+        foreach (var pid in pbids)
+        {
+            attachment.PoliticalBusinessEntries.Add(new PoliticalBusinessAttachmentEntry { AttachmentId = attachment.Id, PoliticalBusinessId = pid.Id });
+        }
+
+        await AddDomainOfInfluenceAttachmentCounts(attachment, 100000);
+        await _attachmentRepo.Create(attachment);
+
+        var doi = await _domainOfInfluenceRepo.Query()
+                      .Include(x => x.Contest)
+                      .SingleOrDefaultAsync(x => x.Id == domainOfInfluneceId)
+                  ?? throw new EntityNotFoundException(nameof(ContestDomainOfInfluence), domainOfInfluneceId);
+
+        // voter lists could already have been imported
+        await _domainOfInfluenceAttachmentCountRepo.UpdateRequiredForVoterListsCount(attachmentId: attachment.Id, isPoliticalAssembly: doi.Contest!.IsPoliticalAssembly);
+        await _attachmentRepo.UpdateTotalCounts(attachment.Id);
+    }
+
     public async Task Update(Attachment attachment, int requiredCount)
     {
         await using var transaction = await _dbContext.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
@@ -216,6 +257,10 @@ public class AttachmentManager
             ?? throw new EntityNotFoundException(nameof(Attachment), attachment.Id);
 
         attachment.DomainOfInfluenceId = existingAttachment.DomainOfInfluenceId;
+        attachment.State = existingAttachment.State;
+        attachment.Station = existingAttachment.Station;
+        attachment.DeliveryReceivedOn = existingAttachment.DeliveryReceivedOn;
+
         await EnsurePoliticalBusinessesStepIsApproved(attachment.DomainOfInfluenceId);
         await EnsureValidCreateOrUpdate(attachment, requiredCount);
 

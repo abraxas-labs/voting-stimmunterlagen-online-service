@@ -17,7 +17,7 @@ namespace Voting.Stimmunterlagen.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.4")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -789,14 +789,14 @@ namespace Voting.Stimmunterlagen.Data.Migrations
                     b.Property<Guid>("DomainOfInfluenceId")
                         .HasColumnType("uuid");
 
-                    b.Property<int[]>("Groups")
+                    b.PrimitiveCollection<int[]>("Groups")
                         .IsRequired()
                         .HasColumnType("integer[]");
 
                     b.Property<int>("SampleCount")
                         .HasColumnType("integer");
 
-                    b.Property<int[]>("Sorts")
+                    b.PrimitiveCollection<int[]>("Sorts")
                         .IsRequired()
                         .HasColumnType("integer[]");
 
@@ -1171,12 +1171,10 @@ namespace Voting.Stimmunterlagen.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("FieldId")
-                        .IsRequired()
+                    b.Property<Guid>("FieldId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("LayoutId")
-                        .IsRequired()
+                    b.Property<Guid>("LayoutId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("Value")
@@ -1219,6 +1217,10 @@ namespace Voting.Stimmunterlagen.Data.Migrations
                     b.Property<string>("Bfs")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<string>("Cause")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<Guid>("ContestId")
                         .HasColumnType("uuid");
@@ -2695,9 +2697,8 @@ namespace Voting.Stimmunterlagen.Data.Migrations
 
                                             b3.OwnsOne("Voting.Stimmunterlagen.Data.Models.Organisation", "Organisation", b4 =>
                                                 {
-                                                    b4.Property<Guid>("VoterSwissAbroadExtensionAuthorityVoterSwissAbroadExtensionVoterSwissAbroadPersonVoterId")
-                                                        .HasColumnType("uuid")
-                                                        .HasColumnName("VoterSwissAbroadExtensionAuthorityVoterSwissAbroadExtensionVot~");
+                                                    b4.Property<Guid>("VoterId")
+                                                        .HasColumnType("uuid");
 
                                                     b4.Property<string>("AddOn1")
                                                         .IsRequired()
@@ -2709,19 +2710,18 @@ namespace Voting.Stimmunterlagen.Data.Migrations
                                                         .HasMaxLength(60)
                                                         .HasColumnType("character varying(60)");
 
-                                                    b4.HasKey("VoterSwissAbroadExtensionAuthorityVoterSwissAbroadExtensionVoterSwissAbroadPersonVoterId");
+                                                    b4.HasKey("VoterId");
 
                                                     b4.ToTable("Voters");
 
                                                     b4.WithOwner()
-                                                        .HasForeignKey("VoterSwissAbroadExtensionAuthorityVoterSwissAbroadExtensionVoterSwissAbroadPersonVoterId");
+                                                        .HasForeignKey("VoterId");
                                                 });
 
                                             b3.OwnsOne("Voting.Stimmunterlagen.Data.Models.Country", "Country", b4 =>
                                                 {
-                                                    b4.Property<Guid>("VoterSwissAbroadExtensionAuthorityVoterSwissAbroadExtensionVoterSwissAbroadPersonVoterId")
-                                                        .HasColumnType("uuid")
-                                                        .HasColumnName("VoterSwissAbroadExtensionAuthorityVoterSwissAbroadExtensionVot~");
+                                                    b4.Property<Guid>("VoterId")
+                                                        .HasColumnType("uuid");
 
                                                     b4.Property<string>("Iso2")
                                                         .HasMaxLength(2)
@@ -2732,12 +2732,12 @@ namespace Voting.Stimmunterlagen.Data.Migrations
                                                         .HasMaxLength(50)
                                                         .HasColumnType("character varying(50)");
 
-                                                    b4.HasKey("VoterSwissAbroadExtensionAuthorityVoterSwissAbroadExtensionVoterSwissAbroadPersonVoterId");
+                                                    b4.HasKey("VoterId");
 
                                                     b4.ToTable("Voters");
 
                                                     b4.WithOwner()
-                                                        .HasForeignKey("VoterSwissAbroadExtensionAuthorityVoterSwissAbroadExtensionVoterSwissAbroadPersonVoterId");
+                                                        .HasForeignKey("VoterId");
                                                 });
 
                                             b3.Navigation("Country")

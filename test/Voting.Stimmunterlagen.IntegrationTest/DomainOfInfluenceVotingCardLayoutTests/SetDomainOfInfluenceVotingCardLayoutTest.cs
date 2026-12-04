@@ -65,7 +65,7 @@ public class SetDomainOfInfluenceVotingCardLayoutTest :
         layout.DomainOfInfluenceTemplateId.Should().Be(DmDocServiceMock.TemplateOthers2.Id);
         layout.OverriddenTemplateId.Should().BeNull();
         layout.EffectiveTemplateId.Should().Be(DmDocServiceMock.TemplateOthers2.Id);
-        layout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Green);
+        layout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
         layout.DomainOfInfluenceVotingCardColor.Should().Be(Data.Models.VotingCardColor.Yellow);
         layout.OverriddenVotingCardColor.Should().BeNull();
         layout.EffectiveVotingCardColor.Should().Be(Data.Models.VotingCardColor.Yellow);
@@ -160,7 +160,7 @@ public class SetDomainOfInfluenceVotingCardLayoutTest :
         layout.EffectiveTemplateId.Should().Be(DmDocServiceMock.TemplateSwiss.Id);
         layout.OverriddenTemplateId.Should().BeNull();
         layout.DataConfiguration.IncludeIsHouseholder.Should().BeFalse();
-        layout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Green);
+        layout.VotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
         layout.DomainOfInfluenceVotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
         layout.OverriddenVotingCardColor.Should().BeNull();
         layout.EffectiveVotingCardColor.Should().Be(Data.Models.VotingCardColor.Unspecified);
